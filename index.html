@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avazbek Isroilov - Big Data / ML Engineer</title>
+  <meta name="description" content="Portfolio of Avazbek Isroilov, Big Data & ML Engineer specializing in production ML systems, distributed graph processing, computer vision, and large-scale data pipelines.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+
+  <style>
+    :root {
+      --bg-dark: #0a0d14;
+      --bg-card: #121723;
+      --bg-card-hover: #192030;
+      --border-color: #1e2638;
+      --border-accent: #2d3850;
+      --text-main: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #818cf8;
+      --accent-green: #34d399;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --max-width: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle background grid pattern */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 85% 65%, rgba(129, 140, 248, 0.04) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 0 1.5rem;
+    }
+
+    /* Header Navigation */
+    header {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 2rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent-cyan);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--accent-blue);
+    }
+
+    /* Status Pill */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.4rem 0.9rem;
+      background-color: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      border-radius: 9999px;
+      font-size: 0.825rem;
+      font-weight: 500;
+      color: var(--accent-green);
+      margin-bottom: 1.5rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--accent-green);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+      opacity: 0.4;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      50% { transform: scale(1.5); opacity: 0; }
+      100% { transform: scale(0.9); opacity: 0.6; }
+    }
+
+    /* Hero Section */
+    section.hero {
+      padding: 4rem 0 4rem 0;
+    }
+
+    .hero-title {
+      font-size: 3.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-mono);
+      color: var(--accent-blue);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 760px;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: var(--text-main);
+      color: var(--bg-dark);
+      padding: 0.8rem 1.6rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background-color: rgba(255, 255, 255, 0.03);
+      color: var(--text-main);
+      padding: 0.8rem 1.4rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.07);
+      border-color: var(--border-accent);
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title::before {
+      content: '//';
+      font-family: var(--font-mono);
+      color: var(--accent-blue);
+      font-size: 1.2rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    /* Case Studies */
+    .case-studies-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .case-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .case-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .case-card.featured {
+      border-color: rgba(56, 189, 248, 0.3);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.03) 0%, var(--bg-card) 100%);
+    }
+
+    .case-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .case-title {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .case-actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .case-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--accent-cyan);
+      text-decoration: none;
+      padding: 0.35rem 0.75rem;
+      background-color: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.2);
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .case-link-btn:hover {
+      background-color: rgba(34, 211, 238, 0.15);
+      border-color: rgba(34, 211, 238, 0.4);
+    }
+
+    .case-breakdown {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .case-step {
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .case-step-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .case-step-content {
+      color: var(--text-muted);
+    }
+
+    .case-step-content strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Visual preview block for PageRank */
+    .demo-preview-box {
+      margin: 1.25rem 0;
+      background-color: #07090e;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .demo-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .demo-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat-item {
+      background: rgba(255,255,255,0.02);
+      padding: 0.75rem;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      margin-top: 0.2rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.775rem;
+      padding: 0.25rem 0.6rem;
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 4px;
+    }
+
+    /* Stack Section */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .stack-category {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .stack-category-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stack-category-title .badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      background: rgba(129, 140, 248, 0.1);
+      color: var(--accent-indigo);
+      border: 1px solid rgba(129, 140, 248, 0.2);
+    }
+
+    .stack-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .stack-item {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .stack-item::before {
+      content: '›';
+      color: var(--accent-blue);
+      font-weight: bold;
+    }
+
+    /* Experience Card Layout */
+    .experience-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .job-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border-color);
+    }
+
+    .job-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 0.35rem;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-blue);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .job-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .job-company {
+      font-size: 0.95rem;
+      color: var(--accent-blue);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .job-company a {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .job-company a:hover {
+      text-decoration: underline;
+    }
+
+    .job-location-dates {
+      font-family: var(--font-mono);
+      font-size: 0.825rem;
+      color: var(--text-dim);
+    }
+
+    .job-bullets {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .job-bullets li {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    .job-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent-indigo);
+    }
+
+    .job-bullets li strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .job-link-inline {
+      color: var(--accent-cyan);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    .job-link-inline:hover {
+      text-decoration: underline;
+    }
+
+    /* Academic Background Layout */
+    .academic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .academic-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .academic-degree {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .academic-school {
+      font-size: 0.95rem;
+      color: var(--accent-blue);
+      font-weight: 500;
+    }
+
+    .academic-meta {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    .academic-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .academic-bullets li {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      position: relative;
+      padding-left: 1rem;
+    }
+
+    .academic-bullets li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent-blue);
+    }
+
+    /* Contact Section */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(18, 23, 35, 1) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .contact-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .contact-desc {
+      color: var(--text-muted);
+      max-width: 520px;
+      font-size: 1rem;
+    }
+
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .contact-cta {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--bg-dark);
+      background-color: var(--accent-cyan);
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .contact-cta:hover {
+      background-color: #67e8f9;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .social-link {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.85rem 1.25rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: var(--text-main);
+      border-color: var(--border-accent);
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Footer */
+    footer {
+      width: 100%;
+      max-width: var(--max-width);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.25rem;
+      }
+      .case-card {
+        padding: 1.5rem;
+      }
+      .contact-box {
+        padding: 2rem 1rem;
+      }
+      .job-header {
+        flex-direction: column;
+        gap: 0.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Nav -->
+  <header>
+    <a href="#" class="brand">
+      <span class="brand-dot"></span>
+      avazbek.xyz
+    </a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Open to remote contract work
+      </div>
+      <h1 class="hero-title">Avazbek Isroilov</h1>
+      <div class="hero-subtitle">Big Data / ML Engineer</div>
+      <p class="hero-description">
+        I build production ML systems and large-scale data pipelines — specializing in distributed graph processing, computer vision architectures, NLP & vector search clustering, and high-throughput geospatial & GIS data processing workflows.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Get in touch
+        </a>
+        <a href="#work" class="btn-secondary">
+          View case studies
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section id="work">
+      <h2 class="section-title">Selected Work</h2>
+      <div class="case-studies-grid">
+
+        <!-- Case Study 1: Galaxy of Science -->
+        <article class="case-card featured">
+          <div class="case-header">
+            <div>
+              <h3 class="case-title">Galaxy of Science</h3>
+              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-blue); margin-top: 0.2rem;">
+                Distributed Citation Graph Processing & 3D Visualization
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://science-galaxy.avazbek.xyz/" target="_blank" rel="noopener" class="case-link-btn">
+                Live Demo ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="demo-preview-box">
+            <div class="demo-preview-header">
+              <span>DISTRIBUTED GRAPH METRICS</span>
+              <span>science-galaxy.avazbek.xyz</span>
+            </div>
+            <div class="demo-stats">
+              <div class="stat-item">
+                <div class="stat-value">112M</div>
+                <div class="stat-label">Scientific Papers</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">2.5B</div>
+                <div class="stat-label">Citation Edges</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">60 FPS</div>
+                <div class="stat-label">WebGL / GLSL Render</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="case-breakdown">
+            <div class="case-step">
+              <div class="case-step-label">Problem</div>
+              <div class="case-step-content">
+                Analyzing global scientific influence across massive citation topologies requires computing iterative graph algorithms over hundreds of millions of nodes and billions of edges, which exceeds single-node memory and compute capabilities.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Approach</div>
+              <div class="case-step-content">
+                Engineered a distributed PageRank processing pipeline operating over <strong>112 million research papers</strong> and <strong>2.5 billion citation edges</strong>. Standardized node embeddings and projected the high-dimensional topology into a continuous 3D coordinate space rendered via custom WebGL/GLSL shaders.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Result</div>
+              <div class="case-step-content">
+                Enabled real-time, interactive exploration of global academic literature clusters at 60 FPS directly in the browser, providing instant visual citation traversal across massive datasets.
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-tags">
+            <span class="tag">Distributed Graph Processing</span>
+            <span class="tag">PageRank</span>
+            <span class="tag">Big Data Pipeline</span>
+            <span class="tag">WebGL / GLSL</span>
+            <span class="tag">Three.js</span>
+          </div>
+        </article>
+
+        <!-- Case Study 2: GeoAlert -->
+        <article class="case-card">
+          <div class="case-header">
+            <div>
+              <h3 class="case-title">Vegetation Segmentation at Scale</h3>
+              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-blue); margin-top: 0.2rem;">
+                GeoAlert Automated Data Annotation & CV Model Scaling
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://www.linkedin.com/feed/update/urn:li:activity:7480210722895847427/" target="_blank" rel="noopener" class="case-link-btn">
+                Official Release ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="case-breakdown">
+            <div class="case-step">
+              <div class="case-step-label">Problem</div>
+              <div class="case-step-content">
+                Individual tree crown segmentation models suffered from severe accuracy bottlenecks across diverse biomes due to manual labeling constraints and scarce ground-truth data.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Approach</div>
+              <div class="case-step-content">
+                Devised an automated weak-supervision and data-annotation pipeline to synthetically bootstrap and clean training datasets at scale for high-resolution satellite imagery across four continents.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Result</div>
+              <div class="case-step-content">
+                Boosted GeoAlert's global Forest & Trees vegetation model performance significantly across multi-continental validation sets: <strong>F1 score improved from 0.513 to 0.850</strong> and <strong>Intersection over Union (IoU) increased from 0.396 to 0.744</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">Computer Vision</span>
+            <span class="tag">Semantic Segmentation</span>
+            <span class="tag">Automated Annotation</span>
+            <span class="tag">Geospatial CV</span>
+          </div>
+        </article>
+
+        <!-- Case Study 3: Tashkent Heat Island -->
+        <article class="case-card">
+          <div class="case-header">
+            <div>
+              <h3 class="case-title">Urban Heat Island Downscaling</h3>
+              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-blue); margin-top: 0.2rem;">
+                Cross-Modal Attention U-Net & Production MLOps Stack
+              </div>
+            </div>
+          </div>
+
+          <div class="case-breakdown">
+            <div class="case-step">
+              <div class="case-step-label">Problem</div>
+              <div class="case-step-content">
+                Coarse-resolution thermal satellite channels lack the spatial granularity required for urban microclimate policy and targeted Heat Island mitigation in rapidly developing metropolitan regions like Tashkent.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Approach</div>
+              <div class="case-step-content">
+                Built a dual-encoder U-Net architecture featuring cross-modal attention mechanisms to fuse heterogeneous multi-source satellite imagery. Downscaled land surface temperature to <strong>30m spatial resolution</strong>, rigorously validated against Wald's protocol and traditional TsHARP / DisTrad baselines.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Result</div>
+              <div class="case-step-content">
+                Deployed an end-to-end automated MLOps pipeline featuring model tracking, orchestration, data validation, and continuous deployment workflows.
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-tags">
+            <span class="tag">PyTorch</span>
+            <span class="tag">Cross-Modal Attention</span>
+            <span class="tag">MLflow</span>
+            <span class="tag">Prefect</span>
+            <span class="tag">CI/CD</span>
+            <span class="tag">Model Monitoring</span>
+          </div>
+        </article>
+
+        <!-- Case Study 4: MethaneWatch -->
+        <article class="case-card">
+          <div class="case-header">
+            <div>
+              <h3 class="case-title">MethaneWatch</h3>
+              <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-blue); margin-top: 0.2rem;">
+                Automated Methane Plume Detection via Attention U-Net
+              </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://methane-leak.vercel.app/" target="_blank" rel="noopener" class="case-link-btn">
+                Live App ↗
+              </a>
+            </div>
+          </div>
+
+          <div class="case-breakdown">
+            <div class="case-step">
+              <div class="case-step-label">Problem</div>
+              <div class="case-step-content">
+                Point-source greenhouse gas emissions produce faint spectral absorption signatures in satellite imagery, making automated real-time leak detection challenging across vast spatial swaths.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Approach</div>
+              <div class="case-step-content">
+                Implemented a deep learning pipeline leveraging Attention U-Net neural networks to isolate spectral bands and segment high-concentration methane plumes from background noise.
+              </div>
+            </div>
+
+            <div class="case-step">
+              <div class="case-step-label">Result</div>
+              <div class="case-step-content">
+                Established an automated detection baseline capable of flagging emission anomalies across multi-spectral satellite passes with minimal false positive rates.
+              </div>
+            </div>
+          </div>
+
+          <div class="tech-tags">
+            <span class="tag">Attention U-Net</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Multi-Spectral CV</span>
+            <span class="tag">Data Pipelines</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Stack Section -->
+    <section id="stack">
+      <h2 class="section-title">Technical Stack</h2>
+      <div class="stack-grid">
+
+        <div class="stack-category">
+          <div class="stack-category-title">
+            Machine Learning & CV
+          </div>
+          <ul class="stack-list">
+            <li class="stack-item">Python & PyTorch</li>
+            <li class="stack-item">Semantic Segmentation & U-Net</li>
+            <li class="stack-item">BERT, ByT5 & Gemma Fine-Tuning</li>
+            <li class="stack-item">SentenceTransformers & Vector Spaces</li>
+            <li class="stack-item">Weak Supervision & Auto-labelling</li>
+          </ul>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-category-title">
+            Data Engineering
+          </div>
+          <ul class="stack-list">
+            <li class="stack-item">Apache Spark & PySpark</li>
+            <li class="stack-item">SQL (PostgreSQL)</li>
+            <li class="stack-item">Distributed Graph Processing (PageRank)</li>
+            <li class="stack-item">minHash + LSH Deduplication</li>
+            <li class="stack-item">Scikit-Learn & Cluster Analysis</li>
+            <li class="stack-item">ETL / ELT Web Scraping Pipelines</li>
+          </ul>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-category-title">
+            Geospatial <span class="badge">Specialization</span>
+          </div>
+          <ul class="stack-list">
+            <li class="stack-item">Google Earth Engine</li>
+            <li class="stack-item">Landsat / Sentinel / MODIS</li>
+            <li class="stack-item">ArcGIS API & Mapbox</li>
+            <li class="stack-item">Diffusion-based Super Resolution</li>
+            <li class="stack-item">Multi-Modal Satellite Fusion</li>
+          </ul>
+        </div>
+
+        <div class="stack-category">
+          <div class="stack-category-title">
+            MLOps & Infrastructure
+          </div>
+          <ul class="stack-list">
+            <li class="stack-item">LLM Agent Deployment</li>
+            <li class="stack-item">MLflow & Prefect Orchestration</li>
+            <li class="stack-item">Apache Airflow</li>
+            <li class="stack-item">GitHub Actions & CI/CD</li>
+            <li class="stack-item">Model Drift Monitoring</li>
+            <li class="stack-item">Docker & Microservices Architecture</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Professional Experience Section -->
+    <section id="experience">
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="experience-card">
+
+        <!-- Role 1 -->
+        <div class="job-item">
+          <div class="job-header">
+            <div>
+              <div class="job-role">Big Data | ML Engineer</div>
+              <div class="job-company">
+                <a href="https://digital.uz/oz" target="_blank" rel="noopener">Ministry of Digital Technologies — AI Department ↗</a>
+              </div>
+            </div>
+            <div class="job-location-dates">Tashkent | Dec 2025 – Present</div>
+          </div>
+          <ul class="job-bullets">
+            <li>Architected and deployed an end-to-end data pipeline utilizing OCR models for automated text extraction from millions of scanned enterprise documents.</li>
+            <li>Trained and fine-tuned small-scale NLP models (BERT, ByT5, Gemma) via instruction tuning to clean OCR artifacts and reconstruct structural text integrity.</li>
+            <li>Engineered document-level and line-level deduplication pipelines leveraging the <strong>minHash + LSH algorithm</strong>, identifying and eliminating <strong>~2M duplicate documents out of ~5M total records</strong>.</li>
+            <li>Developed an automated metadata standardization pipeline in Python (SentenceTransformers, Scikit-learn) processing <strong>16.2M text occurrences</strong>, achieving a <strong>99.86% reduction in topic cardinality (712K → 1K)</strong> via vector space clustering, memory-optimized parallel processing, and dynamic domain majority voting.</li>
+          </ul>
+        </div>
+
+        <!-- Role 2 -->
+        <div class="job-item">
+          <div class="job-header">
+            <div>
+              <div class="job-role">RnD Engineer in Computer Vision</div>
+              <div class="job-company">
+                <a href="https://geoalert.io/" target="_blank" rel="noopener">GeoAlert ↗</a>
+              </div>
+            </div>
+            <div class="job-location-dates">Tashkent | Aug 2025 – May 2026</div>
+          </div>
+          <ul class="job-bullets">
+            <li>Worked in a fast-paced startup specializing in GIS and AI, driving research and production scaling of cutting-edge Computer Vision architectures for satellite and UAV imagery.</li>
+            <li>Contributed core R&D to GeoAlert’s flagship global Forest & Trees vegetation model, whose 2026 release achieved an <strong>F1 jump from 0.513 → 0.850</strong> and <strong>IoU from 0.396 → 0.744</strong> across 4 continents (<a href="https://www.linkedin.com/feed/update/urn:li:activity:7480210722895847427/" target="_blank" rel="noopener" class="job-link-inline">view official release announcement ↗</a>).</li>
+          </ul>
+        </div>
+
+        <!-- Role 3 -->
+        <div class="job-item">
+          <div class="job-header">
+            <div>
+              <div class="job-role">ML Engineer</div>
+              <div class="job-company">
+                <a href="https://uzspace.uz/en" target="_blank" rel="noopener">UzSpace Agency (Space Monitoring Center) ↗</a>
+              </div>
+            </div>
+            <div class="job-location-dates">Tashkent | Feb 2025 – Nov 2025</div>
+          </div>
+          <ul class="job-bullets">
+            <li>Developed Diffusion-based Super Resolution models for satellite imagery reaching a PSNR of <strong>26–28dB</strong>.</li>
+            <li>Conducted satellite image analysis via ArcGIS API and constructed robust automated training/inference pipelines for solid waste and tree crown detection segmentation models.</li>
+            <li>Engineered and deployed autonomous LLM agents as scalable, containerized microservices.</li>
+          </ul>
+        </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education">
+      <h2 class="section-title">Education & Academic Background</h2>
+      <div class="academic-grid">
+
+        <div class="academic-card">
+          <div>
+            <div class="academic-degree">BSc Computer Science</div>
+            <div class="academic-school">University of Warwick</div>
+            <div class="academic-meta">Coventry, UK | Oct 2021 – Jun 2024</div>
+          </div>
+          <ul class="academic-bullets">
+            <li>Degree Classification: Second Class</li>
+            <li><strong>High-scoring modules:</strong> Computational Physics (80%), Software Engineering Project (77%), Mathematics for Computer Scientists (75%), Logic & Verification (72%), Database Systems (65%).</li>
+            <li><strong>Final Year Project:</strong> Personal Calisthenics Mobile Application Assistant leveraging Google's BlazePose pose estimation library.</li>
+          </ul>
+        </div>
+
+        <div class="academic-card">
+          <div>
+            <div class="academic-degree">GCE A-Levels</div>
+            <div class="academic-school">Bellerbys College</div>
+            <div class="academic-meta">Brighton, UK | Jan 2020 – Jun 2021</div>
+          </div>
+          <ul class="academic-bullets">
+            <li><strong>Grades: A*A*A*A*</strong> (Mathematics, Further Mathematics, Physics, Computer Science).</li>
+            <li>Nominated as the <strong>Best Computer Science Student</strong>.</li>
+            <li><strong>Final Year Project:</strong> Text recognition software built using TensorFlow Keras.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section id="contact">
+      <div class="contact-box">
+        <h2 class="contact-title">Let's Work Together</h2>
+        <p class="contact-desc">
+          Available for remote contract work, consulting on ML infrastructure, GIS/remote sensing data pipelines, large-scale NLP/OCR pipelines, vector clustering, and distributed graph processing.
+        </p>
+        <a href="mailto:avazbekisroilov2002@outlook.com" class="contact-cta">
+          avazbekisroilov2002@outlook.com
+        </a>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/avazbeki/" target="_blank" rel="noopener" class="social-link">
+            LinkedIn (avazbeki) ↗
+          </a>
+          <a href="https://github.com/Avazbek2002" target="_blank" rel="noopener" class="social-link">
+            GitHub (Avazbek2002) ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Avazbek Isroilov — Deployed at avazbek.xyz
+  </footer>
+
+</body>
+</html>
