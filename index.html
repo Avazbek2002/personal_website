@@ -915,14 +915,19 @@
           </div>
         </article>
 
-        <!-- Case Study 3: Tashkent Heat Island -->
+        <!-- Case Study 3: Heat Atlas Tashkent -->
         <article class="case-card">
           <div class="case-header">
             <div>
-              <h3 class="case-title">Urban Heat Island Downscaling</h3>
+              <h3 class="case-title">Heat Atlas Tashkent</h3>
               <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-blue); margin-top: 0.2rem;">
-                Cross-Modal Attention U-Net & Production MLOps Stack
+                10 m Urban Heat Island Mapping with a Daily-Updating ML Pipeline
               </div>
+            </div>
+            <div class="case-actions">
+              <a href="https://github.com/Avazbek2002/uhi" target="_blank" rel="noopener" class="case-link-btn">
+                Source Code ↗
+              </a>
             </div>
           </div>
 
@@ -930,32 +935,33 @@
             <div class="case-step">
               <div class="case-step-label">Problem</div>
               <div class="case-step-content">
-                Coarse-resolution thermal satellite channels lack the spatial granularity required for urban microclimate policy and targeted Heat Island mitigation in rapidly developing metropolitan regions like Tashkent.
+                Satellite thermal imagery of Tashkent is too coarse (Landsat: ~120 m native) to tell which mahallas and streets are actually the hottest, so heat-mitigation decisions such as where to plant trees or add shade are made without block-level evidence.
               </div>
             </div>
 
             <div class="case-step">
               <div class="case-step-label">Approach</div>
               <div class="case-step-content">
-                Built a dual-encoder U-Net architecture featuring cross-modal attention mechanisms to fuse heterogeneous multi-source satellite imagery. Downscaled land surface temperature to <strong>30m spatial resolution</strong>, rigorously validated against Wald's protocol and traditional TsHARP / DisTrad baselines.
+                Trained a U-Net (ResNet-18 encoder, 19 input channels from Sentinel-2 imagery, land cover and ERA5 weather) with a physics term, anchored to Landsat surface temperature, to downscale land surface temperature to <strong>10 m</strong>. A scheduled GitHub Actions pipeline ingests new scenes, applies quality checks, versions the model and publishes rasters and manifests to Cloudflare R2. Results are explicitly labelled <em>modelled, not measured</em>.
               </div>
             </div>
 
             <div class="case-step">
               <div class="case-step-label">Result</div>
               <div class="case-step-content">
-                Deployed an end-to-end automated MLOps pipeline featuring model tracking, orchestration, data validation, and continuous deployment workflows.
+                A public React + Mapbox dashboard with a date calendar, <strong>mahalla- and district-level statistics</strong>, and automatic hotspot detection (UTFVI) that points planners to the hottest blocks. Outputs were sanity-checked against field thermometer readings at Alay Bazaar.
               </div>
             </div>
           </div>
 
           <div class="tech-tags">
             <span class="tag">PyTorch</span>
-            <span class="tag">Cross-Modal Attention</span>
-            <span class="tag">MLflow</span>
-            <span class="tag">Prefect</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">Model Monitoring</span>
+            <span class="tag">U-Net</span>
+            <span class="tag">Landsat / Sentinel-2 / ERA5</span>
+            <span class="tag">GitHub Actions</span>
+            <span class="tag">Cloudflare R2</span>
+            <span class="tag">React + TypeScript</span>
+            <span class="tag">Mapbox</span>
           </div>
         </article>
 
