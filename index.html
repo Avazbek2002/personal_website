@@ -580,6 +580,13 @@
       color: var(--accent-indigo);
     }
 
+    .job-bullets li > ul {
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
     .job-bullets li strong {
       color: var(--text-main);
       font-weight: 600;
@@ -925,6 +932,9 @@
               </div>
             </div>
             <div class="case-actions">
+              <a href="https://tashkent-uhi.avazbek.xyz/" target="_blank" rel="noopener" class="case-link-btn">
+                Live Demo ↗
+              </a>
               <a href="https://github.com/Avazbek2002/uhi" target="_blank" rel="noopener" class="case-link-btn">
                 Source Code ↗
               </a>
@@ -1039,6 +1049,7 @@
           </div>
           <ul class="stack-list">
             <li class="stack-item">Apache Spark & PySpark</li>
+            <li class="stack-item">Large-Scale Preprocessing & Cleaning for ML Time-Series Training (PySpark)</li>
             <li class="stack-item">SQL (PostgreSQL)</li>
             <li class="stack-item">Distributed Graph Processing (PageRank)</li>
             <li class="stack-item">minHash + LSH Deduplication</li>
@@ -1088,16 +1099,22 @@
             <div>
               <div class="job-role">Big Data | ML Engineer</div>
               <div class="job-company">
-                <a href="https://digital.uz/oz" target="_blank" rel="noopener">Ministry of Digital Technologies — AI Department ↗</a>
+                <a href="https://digital.uz/oz" target="_blank" rel="noopener">Ministry of Digital Technologies — Central Office, AI &amp; Big Data Infrastructure Division ↗</a>
               </div>
             </div>
             <div class="job-location-dates">Tashkent | Dec 2025 – Present</div>
           </div>
           <ul class="job-bullets">
-            <li>Architected and deployed an end-to-end data pipeline utilizing OCR models for automated text extraction from millions of scanned enterprise documents.</li>
-            <li>Trained and fine-tuned small-scale NLP models (BERT, ByT5, Gemma) via instruction tuning to clean OCR artifacts and reconstruct structural text integrity.</li>
-            <li>Engineered document-level and line-level deduplication pipelines leveraging the <strong>minHash + LSH algorithm</strong>, identifying and eliminating <strong>~2M duplicate documents out of ~5M total records</strong>.</li>
-            <li>Developed an automated metadata standardization pipeline in Python (SentenceTransformers, Scikit-learn) processing <strong>16.2M text occurrences</strong>, achieving a <strong>99.86% reduction in topic cardinality (712K → 1K)</strong> via vector space clustering, memory-optimized parallel processing, and dynamic domain majority voting.</li>
+            <li><strong>Large-scale data &amp; NLP engineering:</strong> building and curating national-scale datasets for LLM development, including deduplication, OCR post-correction, taxonomy reduction and evaluation.
+              <ul>
+                <li>Architected and deployed an end-to-end data pipeline utilizing OCR models for automated text extraction from millions of scanned enterprise documents.</li>
+                <li>Trained and fine-tuned small-scale NLP models (BERT, ByT5, Gemma) via instruction tuning to clean OCR artifacts and reconstruct structural text integrity.</li>
+                <li>Engineered document-level and line-level deduplication pipelines leveraging the <strong>minHash + LSH algorithm</strong>, identifying and eliminating <strong>~2M duplicate documents out of ~5M total records</strong>.</li>
+                <li>Developed an automated metadata standardization pipeline in Python (SentenceTransformers, Scikit-learn) processing <strong>16.2M text occurrences</strong>, achieving a <strong>99.86% reduction in topic cardinality (712K → 1K)</strong> via vector space clustering, memory-optimized parallel processing, and dynamic domain majority voting.</li>
+              </ul>
+            </li>
+            <li><strong>Predictive modeling &amp; MLOps:</strong> designing end-to-end forecasting pipelines for national infrastructure data, from Spark-based cleaning and feature engineering to model training and deployment.</li>
+            <li><strong>R&amp;D testing:</strong> testing R&amp;D projects related to IoT, AI and similar emerging technologies.</li>
           </ul>
         </div>
 
